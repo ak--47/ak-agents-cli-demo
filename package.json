@@ -1,0 +1,19 @@
+{
+  "name": "ak-agents-cli-demo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal CLI demo for the ak-* agent services (HTTP handshake → Socket.IO streaming).",
+  "bin": {
+    "ak-agent": "./agent.sh"
+  },
+  "scripts": {
+    "start": "./agent.sh"
+  },
+  "dependencies": {
+    "socket.io-client": "^4.8.1"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
