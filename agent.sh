@@ -6,9 +6,9 @@
 # small Node socket.io-client streamer (lib/stream.mjs) for the live WebSocket
 # REPL — "like the web demo, but in your terminal."
 #
-# The three backends (ak-claude-code / ak-google-agent / ak-local-agent) expose a
-# byte-identical API, so one script drives all of them; only --model vocab and
-# --backend differ.
+# The four backends (ak-claude-code / ak-google-agent / ak-local-agent /
+# ak-vertex-agent) expose a byte-identical API, so one script drives all of them;
+# only --model vocab and --backend differ.
 #
 #   ./agent.sh                                   # claude + chat, interactive (default)
 #   ./agent.sh --backend local --mode code       # self-hosted Qwen, full coding harness
@@ -25,6 +25,7 @@ BACKENDS=(
 	claude    "https://ak-claude-code-lmozz6xkha-uc.a.run.app"
 	google    "https://ak-google-agent-lmozz6xkha-uc.a.run.app"
 	local     "https://ak-local-agent-lmozz6xkha-uc.a.run.app"
+	vertex    "https://ak-vertex-agent-lmozz6xkha-uc.a.run.app"
 	localhost "http://localhost:8080"
 )
 
@@ -46,7 +47,7 @@ ak-agent — CLI demo for the ak-* agent services
 
 Usage: ./agent.sh [flags]
 
-  --backend <id|url>   claude | google | local | localhost | https://...   (default: claude)
+  --backend <id|url>   claude | google | local | vertex | localhost | https://...   (default: claude)
   --auth <secret>      X-Auth-Header value         (or env X_AUTH_HEADER / .env)
   --model <id>         model override              (default: server's default)
   --mode <chat|code>   chat = plain chatbot; code = full coding harness  (default: chat)
@@ -87,7 +88,7 @@ elif [[ "$backend_id" == http* ]]; then
 elif [[ -n "${BACKENDS[$backend_id]:-}" ]]; then
 	backend="${BACKENDS[$backend_id]%/}"
 else
-	echo "unknown backend '$backend_id' (use claude|google|local|localhost|https://...)" >&2
+	echo "unknown backend '$backend_id' (use claude|google|local|vertex|localhost|https://...)" >&2
 	exit 2
 fi
 

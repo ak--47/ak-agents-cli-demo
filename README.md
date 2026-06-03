@@ -2,9 +2,10 @@
 
 A CLI sibling to the web demo ([ak-agents-demo](https://github.com/ak--47/ak-agents-demo)). It does the visible HTTP handshake
 (`POST /sessions` + `X-Auth-Header`), then streams a live turn over the Socket.IO
-WebSocket — "like the web app, but in your terminal." One script drives all three
-backends (ak-claude-code / ak-google-agent / ak-local-agent); they expose a
-byte-identical API, so only `--backend` and the `--model` vocabulary change.
+WebSocket — "like the web app, but in your terminal." One script drives all four
+backends (ak-claude-code / ak-google-agent / ak-local-agent / ak-vertex-agent);
+they expose a byte-identical API, so only `--backend` and the `--model`
+vocabulary change.
 
 ```
 agent.sh        zsh entrypoint: flags, dep checks, curl handshake, exec node
@@ -30,7 +31,7 @@ cp .env.example .env            # then set X_AUTH_HEADER
 
 | Flag | Default | Notes |
 |---|---|---|
-| `--backend <id\|url>` | `claude` | `claude` / `google` / `local` / `localhost` / `https://…` |
+| `--backend <id\|url>` | `claude` | `claude` / `google` / `local` / `vertex` / `localhost` / `https://…` |
 | `--auth <secret>` | env / .env | `X-Auth-Header` value (shared across services) |
 | `--model <id>` | server default | omit to let the backend pick its default |
 | `--mode <chat\|code>` | `chat` | `chat` = plain chatbot; `code` = full coding harness |
