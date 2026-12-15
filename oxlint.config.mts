@@ -8,7 +8,9 @@ export default defineConfig({
 	extends: [cloudflare],
 	env: cloudflare.env,
 	ignorePatterns: [...cloudflare.ignorePatterns, 'dist/**', 'build/**', 'coverage/**', 'tmp/**', '**/*.min.js'],
-	options: { typeAware: true, typeCheck: true },
+	// typeCheck starts off: with no tsconfig.json or jsconfig.json, checking one file at a time (as the edit
+	// hook does) reports errors a whole-repo run does not, such as a missing 'process'. Add a config, then turn it on.
+	options: { typeAware: true, typeCheck: false },
 	rules: {
 		'curly': 'warn', // baseline: 14 findings
 		'unicorn/no-hex-escape': 'warn', // baseline: 3 findings
